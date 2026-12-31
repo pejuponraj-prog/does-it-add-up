@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does It Add Up</title>
+  <meta name="description" content="Check the sums in a quote, budget or AI answer, and see every number that one mistake reaches. For people, and for their agents.">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <h1>Does It Add Up</h1>
+  <p>Agents pass each other quotes, budgets and estimates, and their sums are sometimes wrong. Check one here before you rely on it, and see every number that a mistake reaches.</p>
+</header>
+<main>
+  <div class="bench">
+    <section class="sheet" aria-labelledby="sheet-heading">
+      <h2 id="sheet-heading"><label for="sheet">The calculation</label></h2>
+      <div id="examples" role="group" aria-label="Examples"></div>
+      <textarea id="sheet" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="16" aria-describedby="sheet-help"></textarea>
+      <p id="sheet-help" class="help">One number per line. After <code>-&gt;</code> goes the number the quote shows. Leave it out to have it worked out.</p>
+    </section>
+    <section class="result" aria-label="Result">
+      <p id="verdict" role="status"></p>
+      <div class="actions">
+        <button type="button" id="correct" class="main" hidden>Correct the sheet</button>
+        <button type="button" id="undo" hidden>Undo</button>
+      </div>
+      <table id="result-table">
+        <thead><tr><th scope="col">Number</th><th scope="col" class="num">Shown</th><th scope="col">Check</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+  <section id="map-section" aria-labelledby="map-heading">
+    <h2 id="map-heading">What each number reaches</h2>
+    <p class="help">Red is wrong. Blue has to change with it. Point at a number to see everything it reaches.</p>
+    <div id="map" tabindex="0" role="group" aria-label="Map, scrolls sideways"></div>
+    <form id="whatif">
+      <h3>What if a number changes?</h3>
+      <label>Number <select id="whatif-name"></select></label>
+      <label>New value <input id="whatif-value" autocomplete="off" required size="10"></label>
+      <button type="submit">Show what changes</button>
+      <button type="button" id="whatif-clear" hidden>Back to the check</button>
+      <p id="whatif-hint" class="help" hidden>Correct the sheet first, so that the change does not build on a mistake.</p>
+      <p id="whatif-error" class="error" role="alert"></p>
+    </form>
+  </section>
+  <section id="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Paste ordinary text instead</h2>
+    <p>The assistant turns a quote or an AI answer into lines, and the page checks them. It never does the sums itself.</p>
+    <p class="help">Your messages and this sheet go to the AI provider you choose in the settings below, and to nobody else.</p>
+    <p id="assistant-status" role="status">Connecting the assistant. If this stays, it could not load, and the rest of the page still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+  <section id="sites" aria-labelledby="sites-heading">
+    <h2 id="sites-heading">Use it from your own site or agent</h2>
+    <p>Everything runs in the visitor's browser. There is no server, no account and no charge.</p>
+    <dl>
+      <dt>Your agents</dt>
+      <dd>Add this network to an agent's <code>tools</code>, and this site to <code>allowed_peers</code>. Your agents can then have a total checked before they pass it on.<pre id="network-url"></pre></dd>
+      <dt>Your page</dt>
+      <dd>Show that a price adds up, next to the price.<pre id="badge-code"></pre></dd>
+      <dt>Your code</dt>
+      <dd>Import the checker. It is one file with no dependencies.<pre id="import-code"></pre></dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>It checks that results follow from the numbers and formulas you give. It cannot tell whether those are the right ones.</p>
+  <p>Made by Ponraj Asirwadam Paulraj. Open source, Apache License 2.0.</p>
+</footer>
+<script type="module" src="js/snippets.js"></script>
+</body>
+</html>

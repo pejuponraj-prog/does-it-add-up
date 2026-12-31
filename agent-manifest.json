@@ -1,0 +1,78 @@
+{
+  "brand": "Does It Add Up Assistant",
+  "networks": [
+    {
+      "name": "does_it_add_up",
+      "front_man": "sum_checker",
+      "hocon": "./does_it_add_up.network.json",
+      "description": "Paste a quote, budget or worked answer. I work out every sum again and show what a wrong number reaches.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Does the quote on the page add up?",
+        "Check this: 24 chairs at £3.50 is £84, a gazebo is £160, so £244 plus 20% VAT is £282.80.",
+        "What if 100 guests come instead of 120?",
+        "Is £2.75 a fair price for a chair?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "does_it_add_up",
+    "front_man": "sum_checker",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17603a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "does_it_add_up",
+        "front_man": "sum_checker",
+        "aliases": [
+          "does_it_add_up",
+          "sum_checker"
+        ],
+        "url": "does_it_add_up"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_sheet",
+      "check_calculation",
+      "trace_change",
+      "put_sheet"
+    ]
+  }
+}
