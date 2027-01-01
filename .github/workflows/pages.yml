@@ -27,6 +27,11 @@ jobs:
           mkdir site
           cp -R .well-known bridge fonts js runtime LICENSE *.html *.css *.svg *.js *.json site/
           touch site/.nojekyll
+          (cd site && python3 -m http.server 8000 >/dev/null 2>&1) & sleep 2
+          mkdir shots
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 --window-size=1350,900 --screenshot=shots/home.png http://127.0.0.1:8000/
+          google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 --window-size=1350,1560 --screenshot=shots/long.png http://127.0.0.1:8000/
+          mv shots site/screenshots
           tar -cf artifact.tar -C site .
       - uses: actions/upload-artifact@v4
         with:
