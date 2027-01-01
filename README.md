@@ -21,6 +21,12 @@ right value, and follows it to every number that must change too. **Correct the
 sheet** types the corrections in. When everything adds up, change a given number
 to see what moves with it and what stays.
 
+The **Building contract** example (`?example=contract`) follows 49 numbers from the
+drawings of a made-up warehouse extension, through volumes and prices, to three
+monthly payments with 5% kept back and VAT. Two digits are swapped in one volume of
+concrete. That one slip overpays the builder by £1,867.32. The checker shows that
+payments 2 and 3 must change, and that payment 1 stands.
+
 You can also paste ordinary text to the assistant. It turns the text into lines
 and calls the checker. It never does a sum itself, and the checker lists any
 number that is not in the text you pasted, so a misread number shows.

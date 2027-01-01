@@ -46,6 +46,7 @@ button:disabled { opacity: .5; cursor: default; }
 #verdict.is-ok { border-color: var(--green); color: var(--green); }
 #verdict.is-wrong { border-color: var(--red); color: var(--red); }
 #verdict.is-error { border-color: var(--soft); font-weight: 400; font-size: 1.05rem; }
+#where { margin: 0 0 12px; }
 .actions { display: flex; gap: 8px; min-height: 40px; margin-bottom: 12px; }
 table { width: 100%; border-collapse: collapse; }
 thead th { padding: 0 10px 6px; text-align: left; font-size: .85rem; font-weight: 400; color: var(--soft); }

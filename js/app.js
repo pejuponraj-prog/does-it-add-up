@@ -37,7 +37,9 @@ class Page {
       button.addEventListener("click", () => this.put(example.text));
       list.append(button);
     }
-    this.sheet.value = EXAMPLES[0].text;
+    // index.html?example=contract opens that example, so a link can point at it.
+    const asked = new URLSearchParams(location.search).get("example");
+    this.sheet.value = (EXAMPLES.find((e) => e.id === asked) ?? EXAMPLES[0]).text;
     this.sheet.addEventListener("input", () => {
       this.previous = null;
       this.refresh();
@@ -145,6 +147,14 @@ class Page {
         ? `If ${tried.name} becomes ${tried.changes[0].to}, ${tried.changes.length - 1} other ${tried.changes.length === 2 ? "number changes" : "numbers change"}. ${tried.unchanged} stay the same.`
         : `${tried.name} already has that value.`
         : result.verdict);
+    // A long sheet hides the mistake far down the table, so name it here too.
+    const fixes = tried ? [] : result?.fixes ?? [];
+    const first = fixes.find((f) => f.why === "wrong");
+    const last = fixes.at(-1);
+    const where = document.querySelector("#where");
+    where.hidden = !first;
+    where.textContent = first ? `${first.name} shows ${first.from} and should be ${first.to}.${last !== first
+      ? ` ${last.name} goes from ${last.from} to ${last.to}.` : ""}` : "";
     document.querySelector("#correct").hidden = !result?.fixes.length;
     document.querySelector("#undo").hidden = this.previous === null;
     document.querySelector("#whatif button[type=submit]").disabled = !result?.ok;

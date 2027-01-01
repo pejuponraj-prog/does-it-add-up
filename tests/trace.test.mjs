@@ -15,6 +15,21 @@ test("each example says what its note promises", () => {
   assert.deepEqual(pump.fixes.map((f) => f.to), ["23.2", "5.78", "8.03", "9.23"]);
 });
 
+test("one swapped digit in a building contract reaches two payments, not the first", () => {
+  const {text} = EXAMPLES.find((e) => e.id === "contract");
+  const result = check(text);
+  assert.equal(result.verdict, "1 number is wrong. 12 more numbers use it and must change too. The other 15 results stand.");
+  const to = new Map(result.fixes.map((f) => [f.name, f.to]));
+  assert.equal(to.get("Slab concrete"), "56.70");
+  assert.equal(to.get("Payment 2"), "£20,559.48");
+  assert.equal(to.get("Payment 3"), "£41,629.94");
+  assert.equal(to.get("Paid so far"), "£75,408.03");
+  assert.equal(to.has("Payment 1"), false);
+  assert.equal(to.has("Groundworks"), false);
+  const moved = change(corrected(text), "Frame price", "£3,100.00").changes.map((c) => c.name);
+  assert.ok(moved.includes("Payment 3") && !moved.includes("Payment 2"));
+});
+
 test("a corrected sheet adds up, and keeps its comments", () => {
   for (const {text} of EXAMPLES) {
     assert.equal(check(corrected(text)).ok, true);

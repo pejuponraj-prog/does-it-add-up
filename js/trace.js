@@ -453,7 +453,9 @@ function verdict(counts, checked) {
       ? ` ${plural(counts.follow, "more number")} ${counts.follow === 1 ? "uses" : "use"} it and must change too.`
         .replace(" it ", counts.wrong === 1 ? " it " : " them ")
       : " Nothing else changes with it.".replace("it.", counts.wrong === 1 ? "it." : "them.");
-    return `${plural(counts.wrong, "number is", "numbers are")} wrong.${follow}`;
+    const stand = counts.follow && counts.right
+      ? ` The other ${counts.right === 1 ? "result stands" : `${counts.right} results stand`}.` : "";
+    return `${plural(counts.wrong, "number is", "numbers are")} wrong.${follow}${stand}`;
   }
   if (counts.stuck) {
     return `${plural(counts.stuck, "number")} cannot be worked out.`;
