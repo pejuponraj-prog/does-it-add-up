@@ -65,6 +65,17 @@ Replace `SITE` with the address where a copy is hosted.
 - **Your code.** `import {check} from "SITE/js/trace.js"`. It is one file with no
   dependencies.
 
+## The site it can ask
+
+When a visitor asks who is behind a bill, the assistant can ask
+[Counterparty Check](https://foxapis.com/agentic/), another team's site, what is on
+public record under a company's name, mostly in the United States. The network is
+`https://foxapis.com/agentic/counterparty_check`. A card shows the question first, and
+nothing goes there before the visitor allows it. **Always allow** skips the card for that
+host until the page is reloaded. The assistant is told to send the company's name only.
+Its agents run in the visitor's browser on the visitor's key, and its free checks count
+against the visitor's own browser.
+
 ## Run it
 
 You need Node.js 22 or newer, npm, git and tar.

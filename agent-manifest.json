@@ -13,7 +13,8 @@
         "Does the quote on the page add up?",
         "Check this: 24 chairs at £3.50 is £84, a gazebo is £160, so £244 plus 20% VAT is £282.80.",
         "What if 100 guests come instead of 120?",
-        "Is £2.75 a fair price for a chair?"
+        "Is £2.75 a fair price for a chair?",
+        "This bill is from Intel. What is on public record under that name?"
       ]
     }
   ],
@@ -22,11 +23,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://foxapis.com"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Asks Counterparty Check about a company, only when the visitor asks and agrees on a card. Any site may call this one."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
