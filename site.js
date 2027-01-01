@@ -10,6 +10,9 @@ async function start() {
   const status = document.querySelector("#assistant-status");
   const base = new URL("./", import.meta.url).href;
   try {
+    // OpenRouter's free router picks a free model that is up. One fixed free model is often busy.
+    const {OpenRouterConnect} = await import("./runtime/openrouter-connect.js");
+    OpenRouterConnect.MODEL = "openrouter/free";
     const {boot} = await import("./runtime/index.js");
     const {engine} = await boot("#agent-app", {
       originUrl: base,
